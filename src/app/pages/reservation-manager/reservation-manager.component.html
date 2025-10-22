@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Reservation Manager</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item *ngFor="let r of reservations">
+      <ion-label *ngIf="r.trip">
+        <h2>{{ r.trip.depart }} → {{ r.trip.arrivee }}</h2>
+        <p>Date: {{ r.trip.date | date:'short' }}</p>
+        <p>Utilisateur: {{ r.user?.username || 'Inconnu' }}</p>
+        <p>Places: {{ r.seats }}</p>
+      </ion-label>
+
+      <ion-label *ngIf="!r.trip">
+        <p>Trajet supprimé ou indisponible</p>
+        <p>Utilisateur: {{ r.user?.username || 'Inconnu' }}</p>
+        <p>Places: {{ r.seats }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-text color="medium" *ngIf="reservations.length === 0">
+    Aucune réservation trouvée.
+  </ion-text>
+</ion-content>

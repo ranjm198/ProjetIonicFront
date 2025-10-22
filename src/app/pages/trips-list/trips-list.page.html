@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Liste des trajets</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="addTrip()">➕ Add Trip</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list *ngIf="trips.length > 0; else vide">
+    <ion-item *ngFor="let t of trips">
+      <ion-label>
+        <h2>{{ t.depart }} ➡ {{ t.arrivee }}</h2>
+        <p>{{ t.date | date:'short' }} — {{ t.prix }} DT</p>
+      </ion-label>
+      <ion-buttons slot="end">
+        <ion-button color="warning" fill="clear" (click)="editTrip(t)">✏️</ion-button>
+        <ion-button color="danger" fill="clear" (click)="deleteTrip(t._id)">🗑️</ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #vide>
+    <p class="ion-text-center">Aucun trajet trouvé.</p>
+  </ng-template>
+</ion-content>

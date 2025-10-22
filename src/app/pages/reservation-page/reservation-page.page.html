@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar color="tertiary">
+    <ion-title>Réserver Trajet</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="trip">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ trip.depart }} ➡ {{ trip.arrivee }}</ion-card-title>
+      <ion-card-subtitle>{{ trip.date | date:'short' }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Prix : {{ trip.prix }} DT</p>
+
+      <ion-item>
+        <ion-label position="floating">Nombre de places</ion-label>
+        <ion-input type="number" [(ngModel)]="seats" min="1"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" color="primary" (click)="reserve()">
+        Valider la réservation
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

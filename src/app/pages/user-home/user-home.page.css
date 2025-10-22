@@ -1,0 +1,24 @@
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.trip-card {
+  flex: 1 1 calc(33% - 16px); /* 3 cartes par ligne max */
+  min-width: 200px;
+  max-width: 300px;
+}
+
+@media (max-width: 768px) {
+  .trip-card {
+    flex: 1 1 calc(50% - 16px); /* 2 cartes par ligne sur tablette */
+  }
+}
+
+@media (max-width: 480px) {
+  .trip-card {
+    flex: 1 1 100%; /* 1 carte par ligne sur mobile */
+  }
+}

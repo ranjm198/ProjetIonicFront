@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Dashboard Admin</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">Déconnexion</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Bienvenue Admin 👑</h2>
+  <p>Gérez vos trajets et réservations ici.</p>
+
+  <ion-button expand="block" color="secondary" shape="round" (click)="goToTrips()">
+    🚍 Trips Manager
+  </ion-button>
+
+  <ion-button expand="block" color="tertiary" shape="round" (click)="goToReservations()">
+    📜 Reservation Manager
+  </ion-button>
+</ion-content>

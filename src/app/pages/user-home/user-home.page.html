@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar color="tertiary">
+    <ion-title>Accueil Utilisateur</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">Déconnexion</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Bienvenue 🚌</h2>
+  <p>Explorez vos trajets et réservez vos voyages facilement.</p>
+<button routerLink="/my-reservations" class="btn btn-primary">
+  Mes Réservations
+</button>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let trip of trips">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>{{ trip.depart }} ➡ {{ trip.arrivee }}</ion-card-title>
+            <ion-card-subtitle>{{ trip.date | date:'short' }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <p>Prix : {{ trip.prix }} DT</p>
+            <ion-button expand="block" color="primary" [routerLink]="['/reservation', trip._id]">
+              Réserver
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

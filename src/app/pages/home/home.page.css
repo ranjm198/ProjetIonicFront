@@ -1,0 +1,131 @@
+/* Clean Minimalist Design */
+.clean-background {
+  --background: #FFFFFF;
+  --ion-background-color: #FFFFFF;
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 60px 30px 40px;
+}
+
+/* Hero Section */
+.hero-section {
+  text-align: center;
+  margin-top: 30%;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.app-icon {
+  font-size: 4rem;
+  margin-bottom: 25px;
+  animation: subtleBounce 3s ease-in-out infinite;
+}
+
+.app-name {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: #1A1A1A;
+  margin: 0 0 12px 0;
+  letter-spacing: -1px;
+}
+
+.slogan {
+  font-size: 1.1rem;
+  color: #666;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Action Buttons */
+.actions-section {
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.auth-btn {
+  margin: 10px 0;
+  width: 400px;
+  height: 52px;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  transition: all 0.2s ease;
+}
+
+.auth-btn.primary {
+  --background: #FF6B35;
+  --background-hover: #E55604;
+  --background-activated: #E55604;
+  --color: white;
+  --border-radius: 12px;
+  --box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+}
+
+.auth-btn.primary:active {
+  --box-shadow: 0 1px 4px rgba(255, 107, 53, 0.4);
+  transform: translateY(1px);
+}
+
+.auth-btn.secondary {
+  --color: #FF6B35;
+  --border-color: #FF6B35;
+  --border-radius: 12px;
+  --border-width: 2px;
+}
+
+.auth-btn.secondary:active {
+  --background: rgba(255, 107, 53, 0.05);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtleBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 40px 25px 30px;
+  }
+  
+  .hero-section {
+    margin-top: 25%;
+  }
+  
+  .app-icon {
+    font-size: 3.5rem;
+  }
+  
+  .app-name {
+    font-size: 2.8rem;
+  }
+  
+  .slogan {
+    font-size: 1rem;
+  }
+}
+
+@media (max-height: 700px) {
+  .hero-section {
+    margin-top: 15%;
+  }
+}

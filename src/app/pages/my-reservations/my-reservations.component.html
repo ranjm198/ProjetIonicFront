@@ -1,0 +1,27 @@
+<ion-content class="ion-padding">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Mes Réservations</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div *ngIf="reservations.length > 0; else noReservations">
+    <ion-list>
+      <ion-item *ngFor="let r of reservations">
+        <ion-label>
+          <h2>
+            Trajet: {{ r.trip?.depart || 'N/A' }} → {{ r.trip?.arrivee || 'N/A' }}
+          </h2>
+          <p>Date: {{ r.trip?.date | date:'short' }}</p>
+          <p>Places: {{ r.seats }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <ng-template #noReservations>
+    <ion-text color="medium">
+      Vous n'avez aucune réservation.
+    </ion-text>
+  </ng-template>
+</ion-content>

@@ -1,24 +1,32 @@
-<ion-content class="ion-padding">
-  <h2 class="ion-text-center">Inscription</h2>
+<ion-content class="register-background">
+  <div class="center-wrapper">
+    <div class="register-container">
+      <div class="logo">🚍</div>
+      <h1>Bienvenue, identifiez-vous !</h1>
 
-  <ion-item>
-    <ion-label position="floating">Nom d'utilisateur</ion-label>
-    <ion-input [(ngModel)]="username"></ion-input>
-  </ion-item>
+      <ion-label>Nom d'utilisateur :</ion-label>
+      <ion-item class="custom-input">
+        <ion-input [(ngModel)]="username" type="text"></ion-input>
+      </ion-item>
 
-  <ion-item>
-    <ion-label position="floating">Mot de passe</ion-label>
-    <ion-input [(ngModel)]="password" type="password"></ion-input>
-  </ion-item>
+      <ion-label>Mot de passe :</ion-label>
+      <ion-item class="custom-input">
+        <ion-input [(ngModel)]="password" type="password"></ion-input>
+      </ion-item>
 
-  <ion-item>
-    <ion-label>Rôle</ion-label>
-    <ion-select [(ngModel)]="role">
-      <ion-select-option value="user">Utilisateur</ion-select-option>
-      <ion-select-option value="admin">Administrateur</ion-select-option>
-    </ion-select>
-  </ion-item>
+      <ion-label>Rôle :</ion-label>
+      <ion-item class="custom-input custom-select">
+        <ion-select [(ngModel)]="role" interface="action-sheet">
+          <ion-select-option value="user">Utilisateur</ion-select-option>
+          <ion-select-option value="admin">Administrateur</ion-select-option>
+        </ion-select>
+      </ion-item>
 
-  <ion-button expand="block" class="ion-margin-top" (click)="onRegister()">S'inscrire</ion-button>
+      <ion-button expand="block" class="register-btn" (click)="onRegister()">S'inscrire</ion-button>
+
+     <p class="bottom-text">
+        Déjà un compte ? <a (click)="goToLogin()">Se connecter</a>
+      </p>
+    </div>
+  </div>
 </ion-content>
- 

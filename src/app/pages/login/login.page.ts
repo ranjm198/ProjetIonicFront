@@ -22,7 +22,9 @@ export class LoginPage {
     const t = await this.toast.create({ message: msg, duration: 2000, position: 'bottom' });
     await t.present();
   }
-
+ goToRegister() {
+    this.router.navigate(['/register']);
+  }
  onLogin() {
     this.auth.login({ username: this.username, password: this.password }).subscribe({
       next: (res) => {

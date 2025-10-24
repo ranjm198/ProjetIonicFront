@@ -1,0 +1,212 @@
+.reservation-background {
+  --background: linear-gradient(180deg, #ffa726 0%, #fb8c00 100%);
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Toolbar personnalisé */
+.custom-toolbar {
+  --background: linear-gradient(90deg, #ff8f00, #f57c00);
+  --color: #fff;
+}
+
+/* Wrapper pour centrer */
+.center-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100%;
+  width: 100%;
+  padding: 20px 0;
+}
+
+/* Conteneur principal */
+.reservation-container {
+  width: 90%;
+  max-width: 450px;
+  padding: 20px 25px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+}
+
+/* Carte de réservation */
+.reservation-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* En-tête du trajet */
+.trip-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.trip-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.depart, .arrivee {
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #fff;
+}
+
+.arrow {
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+.trip-date {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+}
+
+/* Section prix */
+.price-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+}
+
+.price-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+  text-transform: lowercase;
+}
+
+.price-value {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Formulaire de réservation */
+.reservation-form {
+  width: 100%;
+}
+
+.input-group {
+  margin-bottom: 25px;
+}
+
+.input-label {
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  display: block;
+  padding-left: 4px;
+  text-transform: lowercase;
+}
+
+/* Input personnalisé */
+.custom-input {
+  --background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 15px;
+  --highlight-color-focused: #ffeb3b;
+  width: 100%;
+  height: 50px;
+}
+
+ion-input {
+  color: #fff !important;
+  font-size: 1rem;
+  --padding-start: 15px;
+  --padding-top: 10px;
+  --background: transparent !important;
+  --border: none !important;
+  --box-shadow: none !important;
+  text-transform: lowercase;
+}
+
+ion-input::part(placeholder) {
+  color: rgba(255, 255, 255, 0.7) !important;
+  text-transform: lowercase;
+}
+
+/* Bouton de réservation - PLUS PETIT */
+.reserve-btn {
+  --background: linear-gradient(90deg, #ff8f00, #f57c00);
+  --border-radius: 20px;
+  font-weight: 500;
+  height: 45px; /* Réduit */
+  box-shadow: 0 4px 12px #f57c00;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  --color: #fff;
+  font-size: 0.9rem;
+  text-transform: lowercase;
+}
+
+.reserve-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 15px #f57c00;
+}
+
+/* Effets de vague */
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 200px;
+  bottom: 0;
+  left: -50%;
+  border-radius: 100%;
+  opacity: 0.2;
+  animation: waveAnim 10s linear infinite;
+}
+
+.wave-1 { background: #fff; animation-delay: 0s; }
+.wave-2 { background: #fff176; animation-delay: 3s; }
+.wave-3 { background: #ffb300; animation-delay: 6s; }
+
+@keyframes waveAnim {
+  0% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(25%) translateY(10px); }
+  100% { transform: translateX(0) translateY(0); }
+}
+
+/* 📱 Responsive (petits écrans) */
+@media (max-width: 500px) {
+  .center-wrapper {
+    padding: 10px 0;
+  }
+
+  .reservation-container {
+    padding: 15px 20px;
+    max-width: 400px;
+  }
+
+  .reservation-card {
+    padding: 20px;
+  }
+
+  .depart, .arrivee {
+    font-size: 1.2rem;
+  }
+
+  .price-value {
+    font-size: 1.3rem;
+  }
+
+  .reserve-btn {
+    height: 42px; /* Encore plus petit sur mobile */
+    font-size: 0.85rem;
+  }
+}

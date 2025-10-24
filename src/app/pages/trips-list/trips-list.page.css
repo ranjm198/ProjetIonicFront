@@ -1,0 +1,242 @@
+.trips-background {
+  --background: linear-gradient(180deg, #ffa726 0%, #fb8c00 100%);
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Toolbar personnalisé */
+.custom-toolbar {
+  --background: linear-gradient(90deg, #ff8f00, #f57c00);
+  --color: #fff;
+}
+
+/* Bouton d'ajout dans le header */
+.add-header-btn {
+  --color: #fff;
+  --border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-weight: 500;
+  margin-right: 10px;
+}
+
+.add-header-btn ion-icon {
+  font-size: 1.6rem !important;
+}
+
+/* Wrapper pour centrer */
+.center-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100%;
+  width: 100%;
+  padding: 20px 0;
+}
+
+/* Conteneur principal */
+.trips-container {
+  width: 90%;
+  max-width: 500px;
+  padding: 20px 25px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+}
+
+/* Section description */
+.description-section {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.description-text {
+  color: #fff;
+  font-size: 1rem;
+  opacity: 0.9;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Liste des trajets */
+.trips-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Item de trajet */
+.trip-item {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trip-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Contenu du trajet */
+.trip-content {
+  flex: 1;
+  text-align: left;
+}
+
+.trip-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.depart, .arrivee {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.arrow {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.trip-details {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date, .price {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+}
+
+.separator {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+}
+
+.price {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Actions du trajet */
+.trip-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.action-btn {
+  --background: transparent;
+  --border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  --color: #fff;
+}
+
+.action-icon {
+  font-size: 1.1rem;
+}
+
+.edit-btn {
+  --color: #ffca28;
+}
+
+.delete-btn {
+  --color: #ff5252;
+}
+
+/* État vide */
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  opacity: 0.7;
+}
+
+.empty-text {
+  color: #fff;
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* Effets de vague */
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 200px;
+  bottom: 0;
+  left: -50%;
+  border-radius: 100%;
+  opacity: 0.2;
+  animation: waveAnim 10s linear infinite;
+}
+
+.wave-1 { background: #fff; animation-delay: 0s; }
+.wave-2 { background: #fff176; animation-delay: 3s; }
+.wave-3 { background: #ffb300; animation-delay: 6s; }
+
+@keyframes waveAnim {
+  0% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(25%) translateY(10px); }
+  100% { transform: translateX(0) translateY(0); }
+}
+
+/* 📱 Responsive (petits écrans) */
+@media (max-width: 500px) {
+  .center-wrapper {
+    padding: 10px 0;
+  }
+
+  .trips-container {
+    padding: 15px 20px;
+    max-width: 400px;
+  }
+
+  .trip-item {
+    padding: 12px 15px;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .trip-content {
+    text-align: center;
+  }
+
+  .trip-route, .trip-details {
+    justify-content: center;
+  }
+
+  .action-btn {
+    width: 35px;
+    height: 35px;
+  }
+
+  .add-header-btn {
+    width: 44px;
+    height: 44px;
+    margin-right: 5px;
+  }
+  
+  .add-header-btn ion-icon {
+    font-size: 1.4rem !important;
+  }
+}

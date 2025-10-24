@@ -1,34 +1,57 @@
 <ion-header>
-  <ion-toolbar color="tertiary">
+  <ion-toolbar class="custom-toolbar">
     <ion-title>Accueil Utilisateur</ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="logout()">Déconnexion</ion-button>
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <h2>Bienvenue 🚌</h2>
-  <p>Explorez vos trajets et réservez vos voyages facilement.</p>
-<button routerLink="/my-reservations" class="btn btn-primary">
-  Mes Réservations
-</button>
-  <ion-grid>
-    <ion-row>
-      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let trip of trips">
-        <ion-card>
-          <ion-card-header>
-            <ion-card-title>{{ trip.depart }} ➡ {{ trip.arrivee }}</ion-card-title>
-            <ion-card-subtitle>{{ trip.date | date:'short' }}</ion-card-subtitle>
-          </ion-card-header>
-          <ion-card-content>
-            <p>Prix : {{ trip.prix }} DT</p>
-            <ion-button expand="block" color="primary" [routerLink]="['/reservation', trip._id]">
-              Réserver
-            </ion-button>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+<ion-content class="user-home-background">
+ 
+
+  <div class="center-wrapper">
+    <div class="user-home-container">
+      <div class="welcome-section">
+        <div class="bus-icon">🚌</div>
+        <p class="welcome-text">Explorez vos trajets et réservez vos voyages facilement.</p>
+      </div>
+
+      <ion-button class="reservations-btn" expand="block" shape="round" routerLink="/my-reservations">
+        <div class="btn-content">
+          <span class="btn-icon">📋</span>
+          <span class="btn-text">Mes Réservations</span>
+        </div>
+      </ion-button>
+
+      <div class="trips-section" *ngIf="trips.length > 0">
+        <h3 class="section-title">Trajets disponibles</h3>
+        <div class="trips-grid">
+          <div class="trip-card" *ngFor="let trip of trips">
+            <div class="trip-header">
+              <div class="trip-route">
+                <span class="depart">{{ trip.depart }}</span>
+                <span class="arrow">➡</span>
+                <span class="arrivee">{{ trip.arrivee }}</span>
+              </div>
+              <div class="trip-date">{{ trip.date | date:'short' }}</div>
+            </div>
+            <div class="trip-content">
+              <div class="trip-price">{{ trip.prix }} DT</div>
+              <ion-button class="book-btn" expand="block" shape="round" [routerLink]="['/reservation', trip._id]">
+                Réserver
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="trips.length === 0">
+        <div class="empty-icon">🚫</div>
+        <p class="empty-text">Aucun trajet disponible pour le moment</p>
+      </div>
+    </div>
+  </div>
 </ion-content>

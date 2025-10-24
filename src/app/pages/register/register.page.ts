@@ -30,7 +30,6 @@ export class RegisterPage {
     return;
   }
 
-  // 🔹 On passe un objet avec les 3 propriétés
   this.auth.register({ username: this.username, password: this.password, role: this.role }).subscribe({
     next: () => {
       this.presentToast('Inscription réussie 🎉');
@@ -39,5 +38,7 @@ export class RegisterPage {
     error: err => this.presentToast(err.error?.message || 'Erreur inscription')
   });
 }
-
+ goToLogin() {
+    this.router.navigate(['/login']);
+  }
 }

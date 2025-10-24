@@ -1,0 +1,154 @@
+.login-background {
+  --background: linear-gradient(180deg, #ffa726 0%, #fb8c00 100%);
+}
+
+/* Wrapper pour centrer verticalement dans ion-content */
+.center-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  padding: 20px 0;
+}
+
+/* Conteneur du formulaire - LÉGÈREMENT AGRANDI */
+.login-container {
+  width: 90%;
+  max-width: 420px; /* AGRANDI de 400px à 420px */
+  padding: 30px 25px; /* AGRANDI de 30px 25px à 40px 30px */
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo animé - LÉGÈREMENT AGRANDI */
+.logo {
+  font-size: 4rem; /* AGRANDI de 3.5rem à 4rem */
+  margin-bottom: 20px; /* AGRANDI de 15px */
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Titre - LÉGÈREMENT AGRANDI */
+h1 {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 30px; /* AGRANDI de 25px */
+  font-size: 2rem; /* AGRANDI de 1.8rem */
+}
+
+/* Inputs - ESPACEMENT AGRANDI */
+.custom-input {
+  --background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 15px;
+  margin-bottom: 20px; /* AGRANDI de 15px */
+  --highlight-color-focused: #ffeb3b;
+  width: 100%;
+  height: 52px; /* AGRANDI de 50px */
+}
+
+/* Styles pour les inputs */
+ion-input {
+  color: #fff !important;
+  font-size: 1.05rem; /* LÉGÈREMENT AGRANDI */
+  --padding-start: 15px;
+  --padding-top: 10px; /* AGRANDI de 8px */
+  --background: transparent !important;
+  --border: none !important;
+  --box-shadow: none !important;
+}
+
+/* Style spécifique pour l'input en focus */
+ion-input:focus {
+  --background: transparent !important;
+}
+
+/* Style pour le conteneur interne de l'input */
+ion-input .native-input {
+  background: transparent !important;
+}
+
+/* Style pour le placeholder */
+ion-input::part(placeholder) {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Style pour le label */
+ion-label {
+  color: #fff !important;
+  font-weight: 500;
+  font-size: 0.95rem; /* LÉGÈREMENT AGRANDI */
+  margin-bottom: 6px; /* AGRANDI de 4px */
+  text-align: left;
+  width: 100%;
+  padding-left: 4px;
+}
+
+/* Bouton - LÉGÈREMENT AGRANDI */
+.login-btn {
+  --background: linear-gradient(90deg, #ffca28, #ff9800);
+  --border-radius: 30px;
+  font-weight: 700;
+  font-size: 1.05rem; /* LÉGÈREMENT AGRANDI */
+  margin-top: 15px; /* AGRANDI de 10px */
+  height: 52px; /* AGRANDI de 50px */
+  width: 100%;
+  box-shadow: 0 5px 15px rgba(255, 152, 0, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 152, 0, 0.8);
+}
+
+/* Texte bas - ESPACEMENT AGRANDI */
+.bottom-text {
+  color: #fff;
+  margin-top: 20px; /* AGRANDI de 15px */
+  font-size: 0.95rem; /* LÉGÈREMENT AGRANDI */
+}
+
+.bottom-text a {
+  color: #fff176;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Animation logo */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); } /* AGRANDI de -8px */
+}
+
+/* 📱 Responsive (petits écrans) */
+@media (max-width: 500px) {
+  .center-wrapper {
+    padding: 15px 0; /* LÉGÈREMENT AGRANDI */
+  }
+
+  .login-container {
+    padding: 30px 25px; /* AGRANDI de 25px 20px */
+  }
+
+  .custom-input,
+  .login-btn {
+    height: 50px; /* AGRANDI de 48px */
+  }
+
+  h1 {
+    font-size: 1.7rem; /* AGRANDI de 1.5rem */
+    margin-bottom: 25px;
+  }
+
+  .logo {
+    font-size: 3.5rem; /* AGRANDI de 3rem */
+    margin-bottom: 15px;
+  }
+}

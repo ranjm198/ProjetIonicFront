@@ -1,28 +1,73 @@
 <ion-header>
-  <ion-toolbar color="primary">
-    <ion-title>Reservation Manager</ion-title>
+  <ion-toolbar class="custom-toolbar">
+      <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Gestion des réservations</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-list>
-    <ion-item *ngFor="let r of reservations">
-      <ion-label *ngIf="r.trip">
-        <h2>{{ r.trip.depart }} → {{ r.trip.arrivee }}</h2>
-        <p>Date: {{ r.trip.date | date:'short' }}</p>
-        <p>Utilisateur: {{ r.user?.username || 'Inconnu' }}</p>
-        <p>Places: {{ r.seats }}</p>
-      </ion-label>
+<ion-content class="reservations-background">
 
-      <ion-label *ngIf="!r.trip">
-        <p>Trajet supprimé ou indisponible</p>
-        <p>Utilisateur: {{ r.user?.username || 'Inconnu' }}</p>
-        <p>Places: {{ r.seats }}</p>
-      </ion-label>
-    </ion-item>
-  </ion-list>
+  <div class="center-wrapper">
+    <div class="reservations-container">
+      <div class="description-section">
+        <p class="description-text">Gérez toutes les réservations</p>
+      </div>
 
-  <ion-text color="medium" *ngIf="reservations.length === 0">
-    Aucune réservation trouvée.
-  </ion-text>
+      <div class="reservations-list" *ngIf="reservations.length > 0; else vide">
+        <div class="reservation-item" *ngFor="let r of reservations">
+          <div class="reservation-content">
+            <div class="reservation-info" *ngIf="r.trip">
+              <div class="trip-route">
+                <span class="depart">{{ r.trip.depart }}</span>
+                <span class="arrow">➡</span>
+                <span class="arrivee">{{ r.trip.arrivee }}</span>
+              </div>
+              <div class="reservation-details">
+                <div class="detail-row">
+                  <span class="detail-label">Date:</span>
+                  <span class="detail-value">{{ r.trip.date | date:'short' }}</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Utilisateur:</span>
+                  <span class="detail-value">{{ r.user?.username || 'Inconnu' }}</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Places:</span>
+                  <span class="detail-value seats">{{ r.seats }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="reservation-info unavailable" *ngIf="!r.trip">
+              <div class="unavailable-message">
+                <span class="warning-icon">⚠️</span>
+                Trajet supprimé ou indisponible
+              </div>
+              <div class="reservation-details">
+                <div class="detail-row">
+                  <span class="detail-label">Utilisateur:</span>
+                  <span class="detail-value">{{ r.user?.username || 'Inconnu' }}</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Places:</span>
+                  <span class="detail-value seats">{{ r.seats }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #vide>
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p class="empty-text">Aucune réservation trouvée</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
 </ion-content>

@@ -1,21 +1,39 @@
 <ion-header>
-  <ion-toolbar color="primary">
-    <ion-title>Dashboard Admin</ion-title>
+  <ion-toolbar class="custom-toolbar">
+    <ion-title>Dashboard admin</ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="logout()">Déconnexion</ion-button>
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <h2>Bienvenue Admin 👑</h2>
-  <p>Gérez vos trajets et réservations ici.</p>
+<ion-content class="dashboard-background">
 
-  <ion-button expand="block" color="secondary" shape="round" (click)="goToTrips()">
-    🚍 Trips Manager
-  </ion-button>
+  <div class="center-wrapper">
+    <div class="dashboard-container">
+      <div class="welcome-section">
+        <div class="admin-icon">👑</div>
+        <h2>Bienvenue Admin</h2>
+        <p class="welcome-text">Gérez vos trajets et réservations ici.</p>
+      </div>
 
-  <ion-button expand="block" color="tertiary" shape="round" (click)="goToReservations()">
-    📜 Reservation Manager
-  </ion-button>
+      <div class="actions-section">
+        <ion-button class="action-btn trips-btn" expand="block" shape="round" (click)="goToTrips()">
+          <div class="btn-content">
+            <span class="btn-icon">🚍</span>
+            <span class="btn-text">Gestion des Trajets</span>
+          </div>
+        </ion-button>
+
+        <ion-button class="action-btn reservations-btn" expand="block" shape="round" (click)="goToReservations()">
+          <div class="btn-content">
+            <span class="btn-icon">📜</span>
+            <span class="btn-text">Gestion des Réservations</span>
+          </div>
+        </ion-button>
+      </div>
+    </div>
+  </div>
 </ion-content>

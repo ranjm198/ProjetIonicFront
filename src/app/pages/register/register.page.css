@@ -1,1 +1,178 @@
- 
+.register-background {
+  --background: linear-gradient(180deg, #ffa726 0%, #fb8c00 100%);
+}
+
+/* Wrapper pour centrer verticalement dans ion-content */
+.center-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  padding: 20px 0; /* Ajout de padding pour éviter que le container touche les bords */
+}
+
+/* Conteneur du formulaire - RÉDUIT */
+.register-container {
+  width: 90%;
+  max-width: 400px; /* Légèrement réduit */
+  padding: 30px 25px; /* RÉDUIT de 60px 35px à 30px 25px */
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo animé - LÉGÈREMENT RÉDUIT */
+.logo {
+  font-size: 3.5rem; /* RÉDUIT de 4.5rem */
+  margin-bottom: 15px; /* RÉDUIT */
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Titre - RÉDUIT */
+h1 {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 25px; /* RÉDUIT de 40px */
+  font-size: 1.8rem; /* RÉDUIT de 2rem */
+}
+
+/* Inputs - ESPACEMENT RÉDUIT */
+.custom-input {
+  --background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 15px;
+  margin-bottom: 15px; /* RÉDUIT de 25px */
+  --highlight-color-focused: #ffeb3b;
+  width: 100%;
+  height: 50px; /* LÉGÈREMENT RÉDUIT */
+}
+
+/* Styles pour les inputs */
+ion-input {
+  color: #fff !important;
+  font-size: 1rem; /* LÉGÈREMENT RÉDUIT */
+  --padding-start: 15px;
+  --padding-top: 8px; /* RÉDUIT */
+  --background: transparent !important;
+  --border: none !important;
+  --box-shadow: none !important;
+}
+
+/* Styles pour le select */
+.custom-select {
+  --background: transparent;
+}
+
+ion-select {
+  color: #fff !important;
+  font-size: 1rem; /* LÉGÈREMENT RÉDUIT */
+  --padding-start: 15px;
+  --padding-top: 8px; /* RÉDUIT */
+  --background: transparent !important;
+  width: 100%;
+}
+
+/* Style pour le label */
+ion-label {
+  color: #fff !important;
+  font-weight: 500;
+  font-size: 0.9rem; /* LÉGÈREMENT RÉDUIT */
+  margin-bottom: 4px; /* RÉDUIT */
+  text-align: left;
+  width: 100%;
+  padding-left: 4px;
+}
+
+/* Bouton - RÉDUIT */
+.register-btn {
+  --background: linear-gradient(90deg, #ffca28, #ff9800);
+  --border-radius: 30px;
+  font-weight: 700;
+  font-size: 1rem; /* RÉDUIT */
+  margin-top: 10px; /* RÉDUIT de 15px */
+  height: 50px; /* RÉDUIT de 55px */
+  width: 100%;
+  box-shadow: 0 5px 15px rgba(255, 152, 0, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.register-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 152, 0, 0.8);
+}
+
+/* Texte bas - ESPACEMENT RÉDUIT */
+.bottom-text {
+  color: #fff;
+  margin-top: 15px; /* RÉDUIT de 25px */
+  font-size: 0.9rem; /* LÉGÈREMENT RÉDUIT */
+}
+
+.bottom-text a {
+  color: #fff176;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Animation logo */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); } /* RÉDUIT de -10px */
+}
+
+/* 📱 Responsive (petits écrans) */
+@media (max-width: 500px) {
+  .center-wrapper {
+    padding: 10px 0; /* RÉDUIT sur mobile */
+  }
+
+  .register-container {
+    padding: 25px 20px; /* ENCORE PLUS RÉDUIT sur mobile */
+  }
+
+  .custom-input,
+  .register-btn {
+    height: 48px; /* LÉGÈREMENT RÉDUIT */
+  }
+
+  h1 {
+    font-size: 1.5rem; /* RÉDUIT sur mobile */
+    margin-bottom: 20px;
+  }
+
+  .logo {
+    font-size: 3rem; /* RÉDUIT sur mobile */
+    margin-bottom: 10px;
+  }
+}
+
+/* Styles pour éviter le fond blanc */
+ion-input:focus {
+  --background: transparent !important;
+}
+
+ion-input .native-input {
+  background: transparent !important;
+}
+
+ion-input::part(placeholder) {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Style pour le placeholder du select */
+ion-select::part(placeholder),
+ion-select::part(text) {
+  color: #fff !important;
+}
+
+/* Style pour l'icône du select */
+ion-select::part(icon) {
+  color: #fff !important;
+  opacity: 1;
+}

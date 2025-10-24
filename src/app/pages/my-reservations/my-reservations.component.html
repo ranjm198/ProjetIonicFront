@@ -1,27 +1,46 @@
-<ion-content class="ion-padding">
-  <ion-header>
-    <ion-toolbar>
-      <ion-title>Mes Réservations</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-header>
+  <ion-toolbar class="custom-toolbar">
+      <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Mes réservations</ion-title>
+  </ion-toolbar>
+</ion-header>
 
-  <div *ngIf="reservations.length > 0; else noReservations">
-    <ion-list>
-      <ion-item *ngFor="let r of reservations">
-        <ion-label>
-          <h2>
-            Trajet: {{ r.trip?.depart || 'N/A' }} → {{ r.trip?.arrivee || 'N/A' }}
-          </h2>
-          <p>Date: {{ r.trip?.date | date:'short' }}</p>
-          <p>Places: {{ r.seats }}</p>
-        </ion-label>
-      </ion-item>
-    </ion-list>
+<ion-content class="reservations-background">
+
+  <div class="center-wrapper">
+    <div class="reservations-container">
+      <div class="reservations-list" *ngIf="reservations.length > 0; else noReservations">
+        <div class="reservation-item" *ngFor="let r of reservations">
+          <div class="reservation-content">
+            <div class="trip-route">
+              <span class="depart">{{ r.trip?.depart || 'N/A' }}</span>
+              <span class="arrow">➡</span>
+              <span class="arrivee">{{ r.trip?.arrivee || 'N/A' }}</span>
+            </div>
+            <div class="reservation-details">
+              <div class="detail-row">
+                <span class="detail-label">date:</span>
+                <span class="detail-value">{{ r.trip?.date | date:'short' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">places:</span>
+                <span class="detail-value seats">{{ r.seats }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noReservations>
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p class="empty-text">vous n'avez aucune réservation</p>
+        </div>
+      </ng-template>
+    </div>
   </div>
-
-  <ng-template #noReservations>
-    <ion-text color="medium">
-      Vous n'avez aucune réservation.
-    </ion-text>
-  </ng-template>
 </ion-content>

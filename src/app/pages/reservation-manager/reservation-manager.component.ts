@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-reservation-manager',
@@ -15,8 +16,12 @@ export class ReservationManagerComponent {
 
   private apiUrl = 'http://localhost:3000/api/reservations';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router
+  ) {}
 
+  goBack() {
+    this.router.navigate(['/admin']);
+  }
   ngOnInit() {
     this.loadReservations();
   }

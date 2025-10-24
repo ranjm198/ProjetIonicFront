@@ -25,6 +25,9 @@ export class ReservationPage implements OnInit {
     private router: Router
   ) {}
 
+  goBack() {
+    this.router.navigate(['/user-home']);
+  }
   ngOnInit() {
     this.tripId = this.route.snapshot.paramMap.get('id') || '';
     if (this.tripId) {

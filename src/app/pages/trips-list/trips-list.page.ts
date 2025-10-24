@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { IonicModule, AlertController } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { TripService } from 'src/app/services/trip.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-trips-list',
@@ -13,7 +14,12 @@ import { TripService } from 'src/app/services/trip.service';
 export class TripsListPage implements OnInit {
   trips: any[] = [];
 
-  constructor(private tripService: TripService, private alertCtrl: AlertController) {}
+  constructor(private tripService: TripService, private alertCtrl: AlertController,private router: Router
+  ) {}
+
+  goBack() {
+    this.router.navigate(['/admin']);
+  }
 
   ngOnInit() {
     this.loadTrips();
@@ -26,7 +32,6 @@ export class TripsListPage implements OnInit {
     });
   }
 
-  // ➕ Ajouter un trajet
   async addTrip() {
     const alert = await this.alertCtrl.create({
       header: '➕ Ajouter un trajet',
@@ -60,7 +65,6 @@ export class TripsListPage implements OnInit {
     await alert.present();
   }
 
-  // ✏️ Modifier un trajet
   async editTrip(trip: any) {
     const alert = await this.alertCtrl.create({
       header: '✏️ Modifier trajet',
@@ -97,7 +101,6 @@ export class TripsListPage implements OnInit {
     await alert.present();
   }
 
-  // 🗑️ Supprimer un trajet
   async deleteTrip(id: string) {
     const alert = await this.alertCtrl.create({
       header: '❌ Supprimer trajet',

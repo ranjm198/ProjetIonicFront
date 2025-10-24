@@ -7,7 +7,7 @@ import { AuthService } from 'src/app/services/auth.service';
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [IonicModule, CommonModule],
+  imports: [CommonModule,IonicModule ],
   templateUrl: './admin.page.html',
   styleUrls: ['./admin.page.css']
 })

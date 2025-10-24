@@ -1,27 +1,59 @@
 <ion-header>
-  <ion-toolbar color="secondary">
+  <ion-toolbar class="custom-toolbar">
+     <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
     <ion-title>Liste des trajets</ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="addTrip()">➕ Add Trip</ion-button>
+      <ion-button class="add-header-btn" (click)="addTrip()">
+        <ion-icon name="add-outline"></ion-icon>
+      </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-list *ngIf="trips.length > 0; else vide">
-    <ion-item *ngFor="let t of trips">
-      <ion-label>
-        <h2>{{ t.depart }} ➡ {{ t.arrivee }}</h2>
-        <p>{{ t.date | date:'short' }} — {{ t.prix }} DT</p>
-      </ion-label>
-      <ion-buttons slot="end">
-        <ion-button color="warning" fill="clear" (click)="editTrip(t)">✏️</ion-button>
-        <ion-button color="danger" fill="clear" (click)="deleteTrip(t._id)">🗑️</ion-button>
-      </ion-buttons>
-    </ion-item>
-  </ion-list>
+<ion-content class="trips-background">
+ 
 
-  <ng-template #vide>
-    <p class="ion-text-center">Aucun trajet trouvé.</p>
-  </ng-template>
+  <div class="center-wrapper">
+    <div class="trips-container">
+      <div class="description-section">
+        <p class="description-text">Gérez tous vos trajets disponibles</p>
+      </div>
+
+      <div class="trips-list" *ngIf="trips.length > 0; else vide">
+        <div class="trip-item" *ngFor="let t of trips">
+          <div class="trip-content">
+            <div class="trip-route">
+              <span class="depart">{{ t.depart }}</span>
+              <span class="arrow">➡</span>
+              <span class="arrivee">{{ t.arrivee }}</span>
+            </div>
+            <div class="trip-details">
+              <span class="date">{{ t.date | date:'short' }}</span>
+              <span class="separator">—</span>
+              <span class="price">{{ t.prix }} DT</span>
+            </div>
+          </div>
+          <div class="trip-actions">
+            <ion-button class="action-btn edit-btn" fill="clear" (click)="editTrip(t)">
+              <span class="action-icon">✏️</span>
+            </ion-button>
+            <ion-button class="action-btn delete-btn" fill="clear" (click)="deleteTrip(t._id)">
+              <span class="action-icon">🗑️</span>
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #vide>
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p class="empty-text">Aucun trajet trouvé</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
 </ion-content>

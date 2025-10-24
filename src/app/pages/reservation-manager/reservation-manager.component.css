@@ -1,0 +1,224 @@
+.reservations-background {
+  --background: linear-gradient(180deg, #ffa726 0%, #fb8c00 100%);
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Toolbar personnalisé */
+.custom-toolbar {
+  --background: linear-gradient(90deg, #ff8f00, #f57c00);
+  --color: #fff;
+}
+
+/* Wrapper pour centrer */
+.center-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100%;
+  width: 100%;
+  padding: 20px 0;
+}
+
+/* Conteneur principal */
+.reservations-container {
+  width: 90%;
+  max-width: 500px;
+  padding: 20px 25px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+}
+
+/* Section description */
+.description-section {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.description-text {
+  color: #fff;
+  font-size: 1rem;
+  opacity: 0.9;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Liste des réservations */
+.reservations-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Item de réservation */
+.reservation-item {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reservation-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Contenu de la réservation */
+.reservation-content {
+  width: 100%;
+}
+
+/* Itinéraire du trajet */
+.trip-route {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  justify-content: center;
+}
+
+.depart, .arrivee {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.arrow {
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+/* Détails de la réservation */
+.reservation-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.detail-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.detail-value {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.seats {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Réservation indisponible */
+.unavailable {
+  text-align: center;
+}
+
+.unavailable-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  color: #ffeb3b;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.warning-icon {
+  font-size: 1.2rem;
+}
+
+/* État vide */
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  opacity: 0.7;
+}
+
+.empty-text {
+  color: #fff;
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* Effets de vague */
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 200px;
+  bottom: 0;
+  left: -50%;
+  border-radius: 100%;
+  opacity: 0.2;
+  animation: waveAnim 10s linear infinite;
+}
+
+.wave-1 { background: #fff; animation-delay: 0s; }
+.wave-2 { background: #fff176; animation-delay: 3s; }
+.wave-3 { background: #ffb300; animation-delay: 6s; }
+
+@keyframes waveAnim {
+  0% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(25%) translateY(10px); }
+  100% { transform: translateX(0) translateY(0); }
+}
+
+/* 📱 Responsive (petits écrans) */
+@media (max-width: 500px) {
+  .center-wrapper {
+    padding: 10px 0;
+  }
+
+  .reservations-container {
+    padding: 15px 20px;
+    max-width: 400px;
+  }
+
+  .reservation-item {
+    padding: 15px;
+  }
+
+  .trip-route {
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+  }
+
+  .depart, .arrivee {
+    font-size: 1.1rem;
+  }
+
+  .unavailable-message {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

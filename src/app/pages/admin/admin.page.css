@@ -1,0 +1,191 @@
+.dashboard-background {
+  --background: linear-gradient(180deg, #ffa726 0%, #fb8c00 100%);
+  position: relative;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Toolbar personnalisé */
+.custom-toolbar {
+  --background: linear-gradient(90deg, #ff8f00, #f57c00);
+  --color: #fff;
+}
+ion-icon {
+  font-size: 1.8rem !important; /* Taille augmentée */
+  width: 32px;
+  height: 32px;
+}
+/* Bouton de déconnexion dans le header */
+.logout-header-btn {
+  --color: #fff;
+  --border-radius: 20px;
+  font-weight: 500;
+  margin-right: 10px;
+}
+
+/* Wrapper pour centrer */
+.center-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  padding: 20px 0;
+}
+
+/* Conteneur principal */
+.dashboard-container {
+  width: 90%;
+  max-width: 450px;
+  padding: 40px 30px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Section de bienvenue */
+.welcome-section {
+  margin-bottom: 40px;
+}
+
+.admin-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+h2 {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 15px;
+  font-size: 2rem;
+}
+
+.welcome-text {
+  color: #fff;
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Section des boutons */
+.actions-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Boutons d'action */
+.action-btn {
+  --border-radius: 25px;
+  font-weight: 600;
+  height: 60px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  --background: rgba(255, 255, 255, 0.2);
+  --color: #fff;
+}
+
+.action-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Bouton spécifique pour Trips */
+.trips-btn {
+  --background: linear-gradient(90deg, #ffca28, #ff9800);
+}
+
+/* Bouton spécifique pour Reservations */
+.reservations-btn {
+  --background: linear-gradient(90deg, #ffb300, #ff8f00);
+}
+
+/* Contenu des boutons */
+.btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn-icon {
+  font-size: 1.5rem;
+}
+
+.btn-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Effets de vague */
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 200px;
+  bottom: 0;
+  left: -50%;
+  border-radius: 100%;
+  opacity: 0.2;
+  animation: waveAnim 10s linear infinite;
+}
+
+.wave-1 { background: #fff; animation-delay: 0s; }
+.wave-2 { background: #fff176; animation-delay: 3s; }
+.wave-3 { background: #ffb300; animation-delay: 6s; }
+
+@keyframes waveAnim {
+  0% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(25%) translateY(10px); }
+  100% { transform: translateX(0) translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* 📱 Responsive (petits écrans) */
+@media (max-width: 500px) {
+  .center-wrapper {
+    padding: 10px 0;
+  }
+
+  .dashboard-container {
+    padding: 30px 25px;
+    max-width: 400px;
+  }
+
+  .admin-icon {
+    font-size: 3.5rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  .welcome-text {
+    font-size: 1rem;
+  }
+
+  .action-btn {
+    height: 55px;
+  }
+
+  .btn-text {
+    font-size: 1rem;
+  }
+
+  .logout-header-btn {
+    font-size: 0.9rem;
+    margin-right: 5px;
+  }
+}

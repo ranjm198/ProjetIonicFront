@@ -1,24 +1,300 @@
-.cards-container {
+.user-home-background {
+  --background: linear-gradient(180deg, #ffa726 0%, #fb8c00 100%);
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Toolbar personnalisé */
+.custom-toolbar {
+  --background: linear-gradient(90deg, #ff8f00, #f57c00);
+  --color: #fff;
+}
+
+ion-icon {
+  font-size: 1.8rem !important; /* Taille augmentée */
+  width: 32px;
+  height: 32px;
+}
+/* Bouton de déconnexion dans le header */
+.logout-header-btn {
+  --color: #fff;
+  --border-radius: 20px;
+  font-weight: 500;
+  margin-right: 10px;
+}
+
+/* Wrapper pour centrer */
+.center-wrapper {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
   justify-content: center;
+  align-items: flex-start;
+  min-height: 100%;
+  width: 100%;
+  padding: 20px 0;
 }
 
+/* Conteneur principal */
+.user-home-container {
+  width: 90%;
+  max-width: 600px;
+  padding: 20px 25px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+}
+
+/* Section de bienvenue */
+.welcome-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.bus-icon {
+  font-size: 4rem;
+  margin-bottom: 15px;
+  animation: float 3s ease-in-out infinite;
+}
+
+h2 {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.welcome-text {
+  color: #fff;
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Bouton Mes Réservations */
+.reservations-btn {
+  --background: linear-gradient(90deg, #ffca28, #ff9800);
+  --border-radius: 20px;
+  font-weight: 400;
+  height: 45px;
+  width: 80%; /* Largeur réduite */
+  max-width: 300px; /* Largeur maximale */
+  margin: 0 auto 25px auto; /* Centré avec marge */
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  --color: #fff;
+  font-size: 0.9rem;
+}
+
+.reservations-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 15px rgba(255, 152, 0, 0.7);
+}
+
+/* Contenu des boutons */
+.btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn-icon {
+  font-size: 1.3rem;
+}
+
+.btn-text {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Section des trajets */
+.trips-section {
+  width: 100%;
+}
+
+.section-title {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Grille des trajets */
+.trips-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Carte de trajet */
 .trip-card {
-  flex: 1 1 calc(33% - 16px); /* 3 cartes par ligne max */
-  min-width: 200px;
-  max-width: 300px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-@media (max-width: 768px) {
-  .trip-card {
-    flex: 1 1 calc(50% - 16px); /* 2 cartes par ligne sur tablette */
+.trip-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* En-tête du trajet */
+.trip-header {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.trip-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.depart, .arrivee {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #fff;
+}
+
+.arrow {
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+.trip-date {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+
+/* Contenu du trajet */
+.trip-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.trip-price {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  flex: 1;
+}
+
+.book-btn {
+  --background: linear-gradient(90deg, #ff8f00, #f57c00);
+  --border-radius: 15px;
+  font-weight: 500;
+  height: 35px; /* Réduit de 45px */
+  width: 80%;
+  --color: #fff;
+  flex: 1;
+  max-width: 10px; /* Réduit de 120px */
+  font-size: 0.85rem; /* Texte plus petit */
+}
+
+/* État vide */
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  opacity: 0.7;
+}
+
+.empty-text {
+  color: #fff;
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* Effets de vague */
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 200px;
+  bottom: 0;
+  left: -50%;
+  border-radius: 100%;
+  opacity: 0.2;
+  animation: waveAnim 10s linear infinite;
+}
+
+.wave-1 { background: #fff; animation-delay: 0s; }
+.wave-2 { background: #fff176; animation-delay: 3s; }
+.wave-3 { background: #ffb300; animation-delay: 6s; }
+
+@keyframes waveAnim {
+  0% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(25%) translateY(10px); }
+  100% { transform: translateX(0) translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* 📱 Responsive (tablettes) */
+@media (min-width: 768px) {
+  .trips-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 480px) {
-  .trip-card {
-    flex: 1 1 100%; /* 1 carte par ligne sur mobile */
+/* 📱 Responsive (petits écrans) */
+@media (max-width: 500px) {
+  .center-wrapper {
+    padding: 10px 0;
+  }
+
+  .user-home-container {
+    padding: 15px 20px;
+    max-width: 400px;
+  }
+
+  .bus-icon {
+    font-size: 3.5rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  .trip-content {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .trip-price {
+    font-size: 1.3rem;
+  }
+
+  .book-btn {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .logout-header-btn {
+    width: 44px;
+    height: 44px;
+    margin-right: 5px;
+  }
+  
+  .logout-header-btn ion-icon {
+    font-size: 1.4rem !important;
   }
 }
